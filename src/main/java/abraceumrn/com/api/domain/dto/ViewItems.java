@@ -1,23 +1,31 @@
 package abraceumrn.com.api.domain.dto;
 
 import abraceumrn.com.api.domain.enumItem.Gender;
-import abraceumrn.com.api.domain.enumItem.ItemType;
-import abraceumrn.com.api.domain.items.RegisterItems;
+import abraceumrn.com.api.domain.items.Item; 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public record ViewItems(
-        Long id,
         String itemName,
-        ItemType type,
+        String type,
         String size,
         Gender gender,
-        LocalDate createdAt,
-        LocalDate expirationAt,
-        Integer quantity
-
+        LocalDate expiration_at, 
+        Integer quantity,
+        LocalDateTime create_at, 
+        Long id
 ) {
-    public ViewItems (RegisterItems i) {
-        this(i.getId(), i.getItemName(), i.getType(), i.getSize(), i.getGender(), i.getCreatedAt(), i.getExpirationAt(), i.getQuantity());
-    }
 
+    public ViewItems(Item item) {
+        this(
+            item.getItemName(),
+            item.getType(),
+            item.getSize(),
+            item.getGender(),
+            item.getExpiration_at(), 
+            item.getQuantity(),
+            item.getCreate_at(),
+            item.getId()
+        );
+    }
 }

@@ -1,10 +1,12 @@
 CREATE TABLE item (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    item_name VARCHAR(255) NOT NULL,
-    type VARCHAR(50) NOT NULL,
-    size VARCHAR(10),
-    gender VARCHAR(10),
+    item_name VARCHAR(100) NOT NULL,
+    category VARCHAR(100) NOT NULL,
+    type VARCHAR(100),
+    size VARCHAR(100),
+    gender VARCHAR(100),
+    expiration_at DATE,
     quantity INT NOT NULL,
-    created_at DATE NOT NULL,
-    expiration_at DATE
+    create_at TIMESTAMP NOT NULL,
+    status BOOLEAN NOT NULL DEFAULT TRUE
 );
